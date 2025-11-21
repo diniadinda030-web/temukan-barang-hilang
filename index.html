@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TemukanBarangHilang.id</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar Kiri -->
+    <aside class="sidebar-left">
+        <div class="logo" title="Beranda">
+            <i class="fas fa-search-location"></i>
+        </div>
+        <div class="menu">
+            <div class="menu-item active" data-page="home">🏠 Beranda</div>
+            <div class="menu-item" data-page="report">📝 Lapor Barang</div>
+            <div class="menu-item" data-page="search">🔍 Cari Barang</div>  
+            <div class="menu-item" data-page="about">ℹ Tentang Kami</div>
+        </div>
+        <div class="footer">
+            <p>Inspired by Our</p>
+            <p>Created by Us</p>
+        </div>
+        
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="main-content">
+        <!-- Halaman Beranda -->
+        <section id="home" class="page active">
+            <header class="hero">
+                <div class="quote">
+                    <h1>“Bagaimana Mungkin”</h1>
+                    <p>Bagaimana mungkin kamu mendapatkan hal yang luar biasa, sedangkan kamu belum mengubah kebiasaan-kebiasaan burukmu. <br><span>(Syekh Ibnu Atha'illah)</span></p>
+                </div>
+            </header>
+            <section class="quick-actions">
+                <div class="action-card" onclick="navigateTo('report')">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>Lapor Barang Hilang</h3>
+                    <p>Bantu orang lain menemukan barangnya!</p>
+                </div>
+                <div class="action-card" onclick="navigateTo('search')">
+                    <i class="fas fa-search"></i>
+                    <h3>Cari Barang</h3>
+                    <p>Temukan barang yang hilang di sekitarmu.</p>
+                </div>
+                <div class="action-card" onclick="navigateTo('about')">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>Tentang Kami</h3>
+                    <p>Kenali misi dan tim di balik platform ini.</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- Halaman Lapor Barang -->
+        <section id="report" class="page">
+            <h2> Laporkan Barang Hilang</h2>
+            <form id="lostItemForm">
+                <input type="text" placeholder="Nama Barang *" required>
+                <input type="text" placeholder="Lokasi Hilang *" required>
+                <textarea placeholder="Deskripsi Barang (warna, merek, ciri khas)"></textarea>
+                <input type="file" accept="image/*" placeholder="Upload Foto Barang (opsional)">
+                <button type="submit">📤 Kirim Laporan</button>
+            </form>
+            <div class="success-message" id="successMessage">
+                🎉 Laporan berhasil dikirim! Barang Anda akan muncul di daftar pencarian.
+            </div>
+        </section>
+
+        <!-- Halaman Cari Barang -->
+        <section id="search" class="page">
+            <h2> Cari Barang Hilang</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari nama barang...">
+                <button onclick="searchItems()">Cari</button>
+            </div>
+            <div class="items-container" id="itemsContainer">
+                <!-- Item akan ditambahkan via JavaScript -->
+            </div>
+        </section>
+                 
+        <!-- Tambahkan ini di dalam <main> sebelum </main> -->
+                <section id="itemDetail" class="page">
+                    <h2> Detail Barang</h2>
+                    <div id="detailContent">
+        <!-- Detail barang akan muncul di sini -->
+    </div>
+    <button class="back-button" onclick="navigateTo('search')">← Kembali ke Daftar Barang</button>
+</section>
+
+        <!-- Halaman Tentang Kami -->
+        <section id="about" class="page">
+            <h2> Tentang TemukanBarangHilang.id</h2>
+            <div class="about-content">
+                <p>Kami lahir dari rasa ingin membantu. Setiap hari, ribuan barang hilang tanpa jejak. Kami percaya, dengan kolaborasi dan teknologi sederhana, kita bisa membuat perbedaan.</p>
+                <p>Platform ini dibuat oleh <strong>Kontainerteam</strong> — kami percaya bahwa teknologi harus bermanfaat bagi semua orang.</p>
+                <p> <strong>Misi kami:</strong> Menyatukan yang kehilangan dengan yang menemukan.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sidebar Kanan -->
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
