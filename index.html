@@ -3,10 +3,316 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>foundnow.id</title>
+    <title>TemukanBarangHilang.id</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            min-height: 100vh;
+            background-color: #f5f7fa;
+        }
+
+        .sidebar-left {
+            width: 250px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+
+        .menu {
+            flex: 1;
+        }
+
+        .menu-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-item:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .menu-item.active {
+            background-color: rgba(255,255,255,0.3);
+            border-left: 4px solid white;
+        }
+
+        .footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/800x400/4e54c8/ffffff?text=TemukanBarangHilang.id') center/cover;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .quote h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .quote p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quote span {
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            width: 250px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .action-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .action-card i {
+            font-size: 3rem;
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+
+        .action-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .action-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .success-message {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+        }
+
+        .items-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        .item-image {
+            height: 180px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .item-info {
+            padding: 20px;
+        }
+
+        .item-info h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .item-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            line-height: 1.6;
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+        }
+
+        .back-button {
+            display: none;
+            background: #666;
+            margin: 20px auto;
+            max-width: 200px;
+        }
+
+        .item-detail {
+            display: none;
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .item-detail h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .item-detail-image {
+            height: 300px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .detail-info p {
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .contact-button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 15px;
+        }
+
+        /* Gaya tambahan untuk nomor tersembunyi */
+        .masked-phone {
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+    </style>
 </head>
 <body>
     <!-- Sidebar Kiri -->
@@ -17,14 +323,13 @@
         <div class="menu">
             <div class="menu-item active" data-page="home">🏠 Beranda</div>
             <div class="menu-item" data-page="report">📝 Lapor Barang</div>
-            <div class="menu-item" data-page="search">🔍 Cari Barang</div>  
+            <div class="menu-item" data-page="search">🔍 Cari Barang</div>
             <div class="menu-item" data-page="about">ℹ Tentang Kami</div>
         </div>
         <div class="footer">
-            <p>Inspired by Our</p>
+            <p id="currentDate">Tanggal</p>
             <p>Created by Us</p>
         </div>
-        
     </aside>
 
     <!-- Konten Utama -->
@@ -58,55 +363,329 @@
 
         <!-- Halaman Lapor Barang -->
         <section id="report" class="page">
-            <h2> Laporkan Barang Hilang</h2>
+            <h2>Laporkan Barang Hilang</h2>
             <form id="lostItemForm">
-                <input type="text" placeholder="Nama Barang *" required>
-                <input type="text" placeholder="Lokasi Hilang *" required>
-                <textarea placeholder="Deskripsi Barang (warna, merek, ciri khas)"></textarea>
-                <input type="file" accept="image/*" placeholder="Upload Foto Barang (opsional)">
+                <input type="text" id="itemName" placeholder="Nama Barang *" required>
+                <input type="text" id="itemLocation" placeholder="Lokasi Hilang *" required>
+                <textarea id="itemDescription" placeholder="Deskripsi Barang (warna, merek, ciri khas)"></textarea>
+                <input type="tel" id="itemPhone" placeholder="Nomor Telepon Anda (wajib) *" required pattern="[0-9]{10,15}">
+                <input type="file" id="itemPhoto" accept="image/*" placeholder="Upload Foto Barang (opsional)">
                 <button type="submit">📤 Kirim Laporan</button>
             </form>
             <div class="success-message" id="successMessage">
-                🎉 Laporan berhasil dikirim! Barang Anda akan muncul di daftar pencarian.
+                🎉 Laporan berhasil dikirim! Barang Anda telah ditambahkan ke daftar pencarian.
             </div>
         </section>
 
         <!-- Halaman Cari Barang -->
         <section id="search" class="page">
-            <h2> Cari Barang Hilang</h2>
+            <h2>Cari Barang Hilang</h2>
             <div class="search-box">
                 <input type="text" id="searchInput" placeholder="Cari nama barang...">
                 <button onclick="searchItems()">Cari</button>
             </div>
             <div class="items-container" id="itemsContainer">
-                <!-- Item akan ditambahkan via JavaScript -->
+                <!-- Barang akan ditambahkan secara dinamis -->
             </div>
         </section>
-                 
-        <!-- Tambahkan ini di dalam <main> sebelum </main> -->
-                <section id="itemDetail" class="page">
-                    <h2> Detail Barang</h2>
-                    <div id="detailContent">
-        <!-- Detail barang akan muncul di sini -->
-    </div>
-    <button class="back-button" onclick="navigateTo('search')">← Kembali ke Daftar Barang</button>
-</section>
+
+        <!-- Detail Barang -->
+        <section id="itemDetail" class="item-detail">
+            <div class="item-detail-image" id="detailImage">📦</div>
+            <div class="detail-info">
+                <h3 id="detailTitle">Nama Barang</h3>
+                <p><strong>Lokasi Hilang:</strong> <span id="detailLocation">Lokasi</span></p>
+                <p><strong>Tanggal:</strong> <span id="detailDate">Tanggal</span></p>
+                <p><strong>Deskripsi:</strong> <span id="detailDescription">Deskripsi</span></p>
+                <p><strong>Status:</strong> <span id="detailStatus">Ditemukan</span></p>
+                <!-- Menambahkan elemen untuk nomor telepon -->
+                <p><strong>Kontak:</strong> <span id="detailPhone" class="masked-phone">Nomor Tersembunyi</span></p>
+                <button class="contact-button" id="contactButton" onclick="contactOwner()">Hubungi Pemilik</button>
+            </div>
+            <button class="back-button" onclick="backToSearch()">← Kembali ke Daftar Barang</button>
+        </section>
 
         <!-- Halaman Tentang Kami -->
         <section id="about" class="page">
-            <h2> Tentang TemukanBarangHilang.id</h2>
+            <h2>Tentang TemukanBarangHilang.id</h2>
             <div class="about-content">
                 <p>Kami lahir dari rasa ingin membantu. Setiap hari, ribuan barang hilang tanpa jejak. Kami percaya, dengan kolaborasi dan teknologi sederhana, kita bisa membuat perbedaan.</p>
                 <p>Platform ini dibuat oleh <strong>Kontainerteam</strong> — kami percaya bahwa teknologi harus bermanfaat bagi semua orang.</p>
-                <p> <strong>Misi kami:</strong> Menyatukan yang kehilangan dengan yang menemukan.</p>
+                <p><strong>Misi kami:</strong> Menyatukan yang kehilangan dengan yang menemukan.</p>
             </div>
         </section>
     </main>
 
-    <!-- Sidebar Kanan -->
-    </aside>
+    <script>
+        // Simpan data barang di localStorage
+        let lostItems = JSON.parse(localStorage.getItem('lostItems')) || [
+            {
+                id: 1,
+                name: "iPhone 14 Pro",
+                location: "Jakarta Pusat",
+                description: "iPhone warna hitam, kondisi baru, ditemukan di dalam tas.",
+                photo: "📱",
+                date: "20 Nov 2025",
+                status: "Hilang", // Status awal adalah Hilang
+                phone: "6281234567890"
+            },
+            {
+                id: 2,
+                name: "Tas Kulit Coklat",
+                location: "Bandung",
+                description: "Tas kulit coklat besar, ada nama 'Budi' di dalamnya.",
+                photo: "👜",
+                date: "19 Nov 2025",
+                status: "Hilang",
+                phone: "6281234567891"
+            },
+            {
+                id: 3,
+                name: "Buku Catatan Kuliah",
+                location: "Yogyakarta",
+                description: "Buku catatan kuliah semester 3, cover biru muda.",
+                photo: "📖",
+                date: "18 Nov 2025",
+                status: "Hilang",
+                phone: "6281234567892"
+            }
+        ];
 
-    <script src="script.js"></script>
+        // Update tanggal di footer
+        function updateCurrentDate() {
+            const today = new Date();
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            document.getElementById('currentDate').textContent = today.toLocaleDateString('id-ID', options);
+        }
+
+        // Navigasi antar halaman
+        function navigateTo(pageId) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Sembunyikan detail item
+            document.getElementById('itemDetail').style.display = 'none';
+
+            // Tampilkan halaman yang dipilih
+            document.getElementById(pageId).classList.add('active');
+
+            // Update menu aktif
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+
+            // Jika ke halaman search, tampilkan barang
+            if(pageId === 'search') {
+                displayItems();
+            }
+        }
+
+        // Tampilkan barang di halaman pencarian - hanya yang statusnya "Hilang"
+        function displayItems(items = lostItems) {
+            const container = document.getElementById('itemsContainer');
+            container.innerHTML = '';
+
+            const itemsToShow = items.filter(item => item.status === "Hilang");
+
+            itemsToShow.forEach(item => {
+                const itemCard = document.createElement('div');
+                itemCard.className = 'item-card';
+                itemCard.onclick = () => showItemDetail(item.id);
+
+                itemCard.innerHTML = `
+                    <div class="item-image">${item.photo || '📦'}</div>
+                    <div class="item-info">
+                        <h3>${item.name}</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> ${item.location}</p>
+                        <p><i class="fas fa-clock"></i> ${item.date}</p>
+                        <p><i class="fas fa-tag"></i> ${item.status}</p>
+                    </div>
+                `;
+
+                container.appendChild(itemCard);
+            });
+        }
+
+        // Simulasi pencarian - hanya cari barang yang statusnya "Hilang"
+        function searchItems() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filteredItems = lostItems.filter(item =>
+                (item.name.toLowerCase().includes(query) ||
+                item.location.toLowerCase().includes(query) ||
+                item.description.toLowerCase().includes(query)) &&
+                item.status === "Hilang" // Hanya sertakan item yang hilang
+            );
+            displayItems(filteredItems);
+        }
+
+        // Tampilkan detail item
+        function showItemDetail(itemId) {
+            const item = lostItems.find(i => i.id === itemId);
+            if(item) {
+                document.getElementById('detailTitle').textContent = item.name;
+                document.getElementById('detailLocation').textContent = item.location;
+                document.getElementById('detailDate').textContent = item.date;
+                document.getElementById('detailDescription').textContent = item.description;
+                document.getElementById('detailStatus').textContent = item.status; // Tampilkan status terbaru
+
+                // Format nomor untuk ditampilkan (masking)
+                const maskedPhone = maskPhone(item.phone);
+                document.getElementById('detailPhone').textContent = maskedPhone;
+                // Simpan ID barang ke atribut data untuk digunakan nanti
+                document.getElementById('contactButton').setAttribute('data-item-id', item.id);
+
+                document.getElementById('detailImage').textContent = item.photo || '📦';
+
+                // Sembunyikan halaman utama
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+
+                // Tampilkan detail
+                document.getElementById('itemDetail').style.display = 'block';
+            }
+        }
+
+        // Fungsi bantu: Format nomor untuk ditampilkan (sembunyikan sebagian)
+        function maskPhone(phoneNumber) {
+            if (!phoneNumber) return "Nomor Tidak Tersedia";
+            const str = phoneNumber.toString();
+             if (str.length >= 8) {
+                 return str.slice(0, -4).replace(/(\d{4})$/g, '$1-****');
+             }
+             return phoneNumber;
+         }
+
+        // Kembali ke halaman pencarian
+        function backToSearch() {
+            document.getElementById('itemDetail').style.display = 'none';
+            document.getElementById('search').classList.add('active');
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector('[data-page="search"]').classList.add('active');
+            displayItems(); // Panggil ulang untuk memperbarui daftar
+        }
+
+        // Hubungi pemilik - ubah status menjadi "Ditemukan"
+        function contactOwner() {
+            const buttonElement = document.getElementById('contactButton');
+            const itemId = parseInt(buttonElement.getAttribute('data-item-id'));
+            const itemIndex = lostItems.findIndex(i => i.id === itemId);
+
+            if (itemIndex === -1) {
+                alert("Kesalahan: Barang tidak ditemukan.");
+                return;
+            }
+
+            // Ubah status menjadi Ditemukan
+            lostItems[itemIndex].status = "Ditemukan";
+
+            // Simpan perubahan ke localStorage
+            localStorage.setItem('lostItems', JSON.stringify(lostItems));
+
+            // Buka WhatsApp
+            const rawPhone = lostItems[itemIndex].phone;
+            let waNumber = rawPhone;
+            if (waNumber.startsWith('0')) {
+                waNumber = '62' + rawPhone.substring(1);
+            } else if (waNumber.startsWith('62')) {
+                 // Sudah benar
+            } else {
+                // Jika format tidak dikenali, gunakan seperti adanya (mungkin perlu validasi lebih lanjut)
+            }
+            const waUrl = `https://wa.me/${waNumber}?text=Halo, saya menemukan barang Anda.`;
+            window.open(waUrl, '_blank');
+
+            // Kembali ke daftar pencarian (yang sekarang tidak akan menampilkan item ini lagi)
+            backToSearch();
+        }
+
+
+        // Event listener untuk menu
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const pageId = item.getAttribute('data-page');
+                navigateTo(pageId);
+            });
+        });
+
+        // Form submission
+        document.getElementById('lostItemForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Ambil data dari form
+            const name = document.getElementById('itemName').value;
+            const location = document.getElementById('itemLocation').value;
+            const description = document.getElementById('itemDescription').value;
+            const phone = document.getElementById('itemPhone').value;
+            const photoInput = document.getElementById('itemPhoto');
+
+            if (!phone || phone.length < 10 || phone.length > 15) {
+                 alert("Silakan masukkan nomor telepon yang valid (10-15 digit).");
+                 return;
+            }
+
+            const newItem = {
+                id: Date.now(),
+                name: name,
+                location: location,
+                description: description || "Tidak ada deskripsi",
+                phone: phone.replace(/\D/g, ''),
+                photo: getEmojiForItem(name),
+                date: getCurrentDate(),
+                status: "Hilang" // Status baru selalu "Hilang"
+            };
+
+            lostItems.push(newItem);
+            localStorage.setItem('lostItems', JSON.stringify(lostItems));
+
+            document.getElementById('successMessage').style.display = 'block';
+            this.reset();
+
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 3000);
+        });
+
+        // Fungsi bantu: Dapatkan emoji berdasarkan nama barang
+        function getEmojiForItem(name) {
+            const lowerName = name.toLowerCase();
+            if(lowerName.includes('hp') || lowerName.includes('iphone') || lowerName.includes('telepon')) return '📱';
+            if(lowerName.includes('tas') || lowerName.includes('kantong')) return '👜';
+            if(lowerName.includes('buku') || lowerName.includes('novel')) return '📖';
+            if(lowerName.includes('dompet')) return '💰';
+            if(lowerName.includes('kacamata')) return '👓';
+            if(lowerName.includes('kunci')) return '🔑';
+            if(lowerName.includes('jam')) return '⌚';
+            if(lowerName.includes('kamera')) return '📷';
+            return '📦';
+        }
+
+        // Fungsi bantu: Dapatkan tanggal saat ini dalam format Indonesia
+        function getCurrentDate() {
+            const today = new Date();
+            const options = {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+            };
+            return today.toLocaleDateString('id-ID', options);
+        }
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentDate();
+            displayItems();
+        });
+    </script>
 </body>
-
 </html>
